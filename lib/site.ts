@@ -74,15 +74,17 @@ export const BHHS_NETWORK_URL =
   'https://www.bhhs.com/arizona-properties-california-properties-and-nevada-properties-nv301/las-vegas/dr-jan-duffy/cid-3042332'
 export const REALTOR_PROFILE_URL =
   'https://www.realtor.com/realestateagents/63340593275bf055fedf5ff1'
+export const ZILLOW_PROFILE_URL = 'https://www.zillow.com/profile/DrJanDuffy'
 
 /**
- * Public profiles of the same person. Zillow is omitted until a profile URL is confirmed.
+ * Public profiles of the same person.
  * Google entries are Maps CID links for verified profiles only.
  */
 export const SAME_AS = [
   BHHS_AGENT_URL,
   BHHS_NETWORK_URL,
   REALTOR_PROFILE_URL,
+  ZILLOW_PROFILE_URL,
   process.env.NEXT_PUBLIC_ZILLOW_PROFILE_URL,
   process.env.NEXT_PUBLIC_LINKEDIN_URL,
 ].filter((url): url is string => Boolean(url))
