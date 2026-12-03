@@ -25,9 +25,9 @@ export default function ServiceSchema({
     description: description,
     provider: provider || {
       '@type': 'RealEstateAgent',
-      name: 'Dr. Janet Duffy',
+      name: 'Dr. Jan Duffy',
       url: baseUrl,
-      telephone: '(702) 500-1064',
+      telephone: '(702) 222-1964',
     },
     serviceType: serviceType,
     areaServed: areaServed

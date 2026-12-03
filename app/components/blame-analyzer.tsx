@@ -77,7 +77,7 @@ export default function BlameAnalyzer() {
     return (
       <div className="bg-white rounded-lg shadow-xl p-8 border-2 border-gray-200">
         <div className="text-center mb-8">
-          <h2 className="text-4xl font-black mb-4">YOUR AGENT SCORE</h2>
+          <h2 className="font-display text-4xl mb-4">A rough score</h2>
           <div
             className={`text-6xl font-black mb-4 ${
               score < 50 ? 'text-red-600' : score < 75 ? 'text-yellow-600' : 'text-green-700'
@@ -87,10 +87,10 @@ export default function BlameAnalyzer() {
           </div>
           <p className="text-2xl font-bold mb-2">
             {score < 50
-              ? 'FAILURE'
+              ? 'The last plan was thin'
               : score < 75
-                ? 'BELOW AVERAGE'
-                : 'GOOD'}
+                ? 'Some of the work was missing'
+                : 'The basics were there'}
           </p>
           <p className="text-lg text-gray-600">
             Here's what they should have done...
@@ -99,7 +99,7 @@ export default function BlameAnalyzer() {
 
         <LeadForm
           source="blame_analyzer"
-          buttonText="GET MY SUCCESS STRATEGY"
+          buttonText="Send the old listing"
         />
       </div>
     )
@@ -110,7 +110,7 @@ export default function BlameAnalyzer() {
   return (
     <div className="bg-white rounded-lg shadow-xl p-8 border-2 border-gray-200">
       <h2 className="text-3xl font-black mb-6 text-center">
-        WHO KILLED YOUR SALE?
+        What was missing on the last listing?
       </h2>
       <p className="text-center text-gray-600 mb-8">
         Take the 60-Second Assessment

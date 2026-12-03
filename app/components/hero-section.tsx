@@ -55,13 +55,13 @@ export default function HeroSection() {
                 </div>
               </div>
               <p className="text-xl md:text-2xl mb-4 font-semibold">
-                Your house will not sell? I specialize in selling homes other agents could not. 7 previously unsold homes sold - average 19 days to contract, 98.7% of asking price.
+                Your listing expired. The next step is a review of price, photos, and follow-up before you decide to relist.
               </p>
               <p className="text-lg md:text-xl mb-4 font-semibold">
                 Summerlin West luxury specialist: The Ridges, The Summit, Red Rock Country Club, and newer villages.
               </p>
               <div className="flex flex-wrap justify-center gap-4 mb-6 text-lg">
-                <a href="tel:7025001064" className="font-bold hover:underline">Call (702) 500-1064</a>
+                <a href="tel:7022221964" className="font-bold hover:underline">Call (702) 222-1964</a>
               </div>
               <p className="text-sm md:text-base text-gray-300 mb-4">
                 Dr. Jan Duffy | REALTOR® | Licensed Since 2008

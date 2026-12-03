@@ -148,10 +148,10 @@ export default function CostCalculator() {
           </div>
           <div className="mt-6 text-center">
             <a
-              href="tel:7025001064"
-              className="inline-block bg-red-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-red-700 transition-colors"
+              href="tel:7022221964"
+              className="inline-block bg-[var(--color-cta)] text-[var(--color-cta-foreground)] px-8 py-4 rounded-full font-semibold text-lg"
             >
-              STOP THE BLEEDING NOW - CALL (702) 500-1064
+              Call (702) 222-1964 about the relist
             </a>
           </div>
         </div>

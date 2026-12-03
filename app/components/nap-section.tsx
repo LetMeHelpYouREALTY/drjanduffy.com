@@ -1,5 +1,12 @@
 import { Phone, MapPin, Clock, Mail } from 'lucide-react'
 import GoogleBusinessLink from './google-business-link'
+import {
+  BUSINESS_NAME,
+  OFFICE_ADDRESS,
+  OFFICE_HOURS,
+  SITE_EMAIL,
+  SITE_PHONE_DISPLAY,
+} from '@/lib/site'
 
 interface NAPSectionProps {
   variant?: 'default' | 'compact' | 'detailed'
@@ -14,20 +21,20 @@ export default function NAPSection({
   showHours = true,
   className = '',
 }: NAPSectionProps) {
-  const businessName = 'Dr. Janet Duffy Real Estate'
-  const phone = '(702) 500-1064'
-  const email = 'info@drjanduffy.com'
+  const businessName = BUSINESS_NAME
+  const phone = SITE_PHONE_DISPLAY
+  const email = SITE_EMAIL
   const address = {
-    street: '1180 N Town Center Dr',
-    city: 'Las Vegas',
-    state: 'NV',
-    zip: '89144',
-    full: '1180 N Town Center Dr, Las Vegas, NV 89144',
+    street: OFFICE_ADDRESS.street,
+    city: OFFICE_ADDRESS.city,
+    state: OFFICE_ADDRESS.state,
+    zip: OFFICE_ADDRESS.zip,
+    full: OFFICE_ADDRESS.full,
   }
   const hours = {
-    weekdays: '8:00 AM - 8:00 PM',
-    weekend: '8:00 AM - 8:00 PM',
-    note: 'Available 7 days a week',
+    weekdays: '9:00 AM – 6:00 PM',
+    weekend: 'Sat 10:00 AM – 4:00 PM',
+    note: OFFICE_HOURS.summary,
   }
 
   if (variant === 'compact') {

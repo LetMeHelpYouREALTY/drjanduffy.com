@@ -1,62 +1,27 @@
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import StickyHeader from './components/sticky-header'
+import Header from './components/header'
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/site'
 
 export default function NotFound() {
   return (
     <>
-      <StickyHeader />
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <div className="text-center max-w-2xl">
-          <h1 className="text-6xl md:text-8xl font-black mb-4 text-primary">
-            404
-          </h1>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Page Not Found
-          </h2>
-          <p className="text-xl text-gray-600 mb-8">
-            The page you're looking for does not exist or has been moved.
+      <Header />
+      <div className="min-h-[70vh] bg-[#f6f3ee] flex items-center justify-center px-4">
+        <div className="text-center max-w-xl">
+          <h1 className="font-display text-6xl text-stone-900">This page is not here.</h1>
+          <p className="mt-4 text-lg text-stone-700">
+            The relist pages are still on the site. Start at the January page, or call.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="text-lg px-8 py-6">
-              <Link href="/">Go to Homepage</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="text-lg px-8 py-6">
-              <a href="tel:7025001064">Call (702) 500-1064</a>
-            </Button>
-          </div>
-          <div className="mt-12 space-y-4">
-            <p className="text-lg font-semibold">Popular Pages:</p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link
-                href="/success-stories"
-                className="text-primary hover:underline font-semibold"
-              >
-                Success Stories
-              </Link>
-              <Link
-                href="/why-expire"
-                className="text-primary hover:underline font-semibold"
-              >
-                Why homes fail to sell
-              </Link>
-              <Link
-                href="/tools/cost-calculator"
-                className="text-primary hover:underline font-semibold"
-              >
-                Cost Calculator
-              </Link>
-              <Link
-                href="/comparison"
-                className="text-primary hover:underline font-semibold"
-              >
-                Your Agent vs Me
-              </Link>
-            </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link href="/relist-home-las-vegas" className="rounded-full bg-stone-900 px-6 py-3 text-white">
+              January relist
+            </Link>
+            <a href={`tel:${SITE_PHONE_TEL}`} className="rounded-full border border-stone-400 px-6 py-3">
+              Call {SITE_PHONE_DISPLAY}
+            </a>
           </div>
         </div>
       </div>
     </>
   )
 }
-

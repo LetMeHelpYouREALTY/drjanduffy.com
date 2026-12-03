@@ -21,7 +21,7 @@ export interface LeadFormData {
 export default function LeadForm({
   source,
   onSubmit,
-  buttonText = 'GET MY FAILED LISTING FIXED',
+  buttonText = 'Request a listing review',
   showAddress = true,
 }: LeadFormProps) {
   const [formData, setFormData] = useState<LeadFormData>({
@@ -69,12 +69,12 @@ export default function LeadForm({
 
   if (submitted) {
     return (
-      <div className="p-6 bg-green-50 border-2 border-green-500 rounded-lg text-center">
-        <h3 className="text-xl font-bold text-green-800 mb-2">
-          Thank You!
+      <div className="border border-stone-300 bg-[#f3efe6] p-8 text-center">
+        <h3 className="font-display text-3xl font-normal text-stone-950">
+          Received
         </h3>
-        <p className="text-green-700">
-          We'll contact you within 24 hours to discuss your HOME THAT DID NOT SELL.
+        <p className="mt-3 text-stone-700">
+          We will call within one business day about the expired listing.
         </p>
       </div>
     )
@@ -91,7 +91,7 @@ export default function LeadForm({
           onChange={(e) =>
             setFormData({ ...formData, name: e.target.value })
           }
-          className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:outline-none"
+          className="w-full border border-stone-300 bg-white px-4 py-3 text-stone-950 focus:border-stone-950 focus:outline-none"
         />
       </div>
       <div>
@@ -103,7 +103,7 @@ export default function LeadForm({
           onChange={(e) =>
             setFormData({ ...formData, email: e.target.value })
           }
-          className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:outline-none"
+          className="w-full border border-stone-300 bg-white px-4 py-3 text-stone-950 focus:border-stone-950 focus:outline-none"
         />
       </div>
       <div>
@@ -115,7 +115,7 @@ export default function LeadForm({
           onChange={(e) =>
             setFormData({ ...formData, phone: e.target.value })
           }
-          className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:outline-none"
+          className="w-full border border-stone-300 bg-white px-4 py-3 text-stone-950 focus:border-stone-950 focus:outline-none"
         />
       </div>
       {showAddress && (
@@ -127,7 +127,7 @@ export default function LeadForm({
             onChange={(e) =>
               setFormData({ ...formData, address: e.target.value })
             }
-            className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-primary focus:outline-none"
+            className="w-full border border-stone-300 bg-white px-4 py-3 text-stone-950 focus:border-stone-950 focus:outline-none"
           />
         </div>
       )}
@@ -135,9 +135,9 @@ export default function LeadForm({
         type="submit"
         disabled={isSubmitting}
         variant="cta"
-        className="w-full py-6 text-lg font-bold"
+        className="w-full bg-stone-950 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white hover:bg-stone-800"
       >
-        {isSubmitting ? 'SUBMITTING...' : buttonText}
+        {isSubmitting ? 'Sending' : buttonText}
       </Button>
     </form>
   )
