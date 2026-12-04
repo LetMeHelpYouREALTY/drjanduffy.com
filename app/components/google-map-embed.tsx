@@ -9,7 +9,7 @@ export default function GoogleMapEmbed({ className = '' }: GoogleMapEmbedProps) 
     <div className={className}>
       <iframe
         src={MAPS_EMBED_URL}
-        title={`Map to ${OFFICE_ADDRESS.full}`}
+        title="Map of the Las Vegas office"
         width="100%"
         height="320"
         style={{ border: 0, borderRadius: '16px' }}

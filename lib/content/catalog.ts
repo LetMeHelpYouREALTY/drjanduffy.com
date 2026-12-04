@@ -3,7 +3,6 @@ import type { ImageKey } from '@/lib/content/media'
 import {
   BUSINESS_NAME,
   CAREER_START_YEAR,
-  OFFICE_ADDRESS,
   OFFICE_HOURS,
   SITE_EMAIL,
   SITE_PHONE_DISPLAY,
@@ -41,7 +40,6 @@ export type PageDef = {
 }
 
 const phone = SITE_PHONE_DISPLAY
-const office = OFFICE_ADDRESS.full
 
 const seasonFaqs = (subject: string): Faq[] => [
   {
@@ -58,7 +56,7 @@ const seasonFaqs = (subject: string): Faq[] => [
   },
   {
     question: 'How do I start?',
-    answer: `Call ${phone}. We look at the old listing, the photos, and the price. You leave with a clear picture of what would change. The office is ${office}. Hours: ${OFFICE_HOURS.summary}.`,
+    answer: `Call ${phone}. We look at the old listing, the photos, and the price. You leave with a clear picture of what would change. Hours: ${OFFICE_HOURS.summary}.`,
   },
 ]
 
@@ -239,7 +237,7 @@ const editorialPages: PageDef[] = [
         paragraphs: [
           'You should be able to reach the person responsible for the listing. A review that nobody follows is not a plan.',
           'If we list, you get a written update: showings, feedback, and whether anything should change.',
-          `The office is ${office}. Call ${phone}.`,
+          `Call ${phone}.`,
         ],
       },
     ],
@@ -250,7 +248,7 @@ const editorialPages: PageDef[] = [
       },
       {
         question: 'Who is Dr. Jan Duffy?',
-        answer: `${BUSINESS_NAME} is a Las Vegas REALTOR® with Berkshire Hathaway HomeServices Nevada Properties since ${CAREER_START_YEAR}. Nevada license S.0197614.LLC. The work on this site is relisting homes that already expired.`,
+        answer: `${BUSINESS_NAME} is a Las Vegas REALTOR®. Practicing since ${CAREER_START_YEAR}. The work on this site is relisting homes that already expired.`,
       },
       ...seasonFaqs('Las Vegas home'),
     ],
@@ -258,9 +256,9 @@ const editorialPages: PageDef[] = [
   editorial({
     path: '/about',
     title: 'About Dr. Jan Duffy | Expired Listing Relist, Las Vegas',
-    description: `Dr. Jan Duffy relists Las Vegas homes that expired, with January as the primary month. Office: ${office}. Call ${phone}.`,
+    description: `Dr. Jan Duffy relists Las Vegas homes that expired, with January as the primary month. Call ${phone}.`,
     h1: 'Dr. Jan Duffy relists homes that already failed.',
-    lede: 'I am a Las Vegas REALTOR® with Berkshire Hathaway HomeServices Nevada Properties. This site is not a tour of the valley. It is the relist.',
+    lede: 'I am a Las Vegas REALTOR®. This site is not a tour of the valley. It is the relist.',
     hero: 'entry',
     heroAlt: 'Luxury Las Vegas entry at dusk, the kind of home Dr. Jan Duffy prepares for a January relist',
     showPortrait: true,
@@ -280,11 +278,11 @@ const editorialPages: PageDef[] = [
         h2: 'The office',
         h3: 'Southwest office',
         image: 'entry',
-        imageAlt: 'Las Vegas architectural entry representing the office of Dr. Jan Duffy at 8850 W. Sunset, Suite 200',
+        imageAlt: 'Las Vegas architectural entry representing the office of Dr. Jan Duffy',
         paragraphs: [
-          `${BUSINESS_NAME}. ${office}.`,
+          `${BUSINESS_NAME}.`,
           `Phone ${phone}. Email ${SITE_EMAIL}. ${OFFICE_HOURS.summary}.`,
-          `With Berkshire Hathaway HomeServices Nevada Properties since ${CAREER_START_YEAR}. License S.0197614.LLC.`,
+          `Practicing in Las Vegas since ${CAREER_START_YEAR}.`,
         ],
       },
       ...seasons('Las Vegas', 'living'),
@@ -294,9 +292,9 @@ const editorialPages: PageDef[] = [
   editorial({
     path: '/contact',
     title: `Contact Dr. Jan Duffy | ${phone}`,
-    description: `Call ${phone} or write ${SITE_EMAIL}. Office at ${office}. January relist consultations for expired Las Vegas listings.`,
+    description: `Call ${phone} or write ${SITE_EMAIL}. January relist consultations for expired Las Vegas listings.`,
     h1: 'Call before you relist with the same plan.',
-    lede: `Phone ${phone}. The office is ${office}. Bring the old listing. We will talk about January, or about July if the listing died in June.`,
+    lede: `Phone ${phone}. Bring the old listing. We will talk about January, or about July if the listing died in June.`,
     hero: 'consult',
     heroAlt: 'Consultation table for contacting Dr. Jan Duffy about an expired Las Vegas listing',
     showForm: true,
@@ -314,14 +312,13 @@ const editorialPages: PageDef[] = [
         ],
       },
       {
-        h2: 'Hours and address',
-        h3: 'Southwest office',
+        h2: 'Hours',
+        h3: 'When to call',
         image: 'entry',
         imageAlt: 'Las Vegas entry photograph used beside the office hours for Dr. Jan Duffy',
         paragraphs: [
-          office,
           OFFICE_HOURS.summary,
-          `Call ${phone} before you come by. The address is the Southwest office.`,
+          `Call ${phone} before you come by.`,
         ],
       },
     ],
@@ -730,7 +727,7 @@ const editorialPages: PageDef[] = [
   editorial({
     path: '/guides/sellers-guide',
     title: 'Seller Guide for an Expired Listing | Dr. Jan Duffy',
-    description: `A short guide for Las Vegas sellers whose listing expired. Call ${phone}. Office ${office}.`,
+    description: `A short guide for Las Vegas sellers whose listing expired. Call ${phone}.`,
     h1: 'A seller guide for the second listing',
     lede: 'Use this before you sign again. It is short because the decision is simple.',
     hero: 'consult',
@@ -809,7 +806,7 @@ const editorialPages: PageDef[] = [
   editorial({
     path: '/sell-my-house-fast-summerlin',
     title: 'Relist a Summerlin Home That Expired | Dr. Jan Duffy',
-    description: `Summerlin homes that expired, relisted in January or July. Call ${phone}. Office in Las Vegas at ${office}.`,
+    description: `Summerlin homes that expired, relisted in January or July. Call ${phone}.`,
     h1: 'A Summerlin listing that expired still needs a new listing.',
     lede: 'Summerlin is not slow. A specific house was overpriced, under-photographed, or ignored after showings.',
     hero: 'january',
@@ -907,7 +904,7 @@ const editorialPages: PageDef[] = [
     path: '/privacy-policy',
     kind: 'legal',
     title: 'Privacy Policy | Dr. Jan Duffy',
-    description: `Privacy policy for drjanduffy.com. ${BUSINESS_NAME}, ${office}, ${phone}.`,
+    description: `Privacy policy for drjanduffy.com. ${BUSINESS_NAME}. Call ${phone}.`,
     h1: 'Privacy policy',
     lede: 'What this site collects, and what it does not do with it.',
     hero: 'consult',
@@ -935,7 +932,7 @@ const editorialPages: PageDef[] = [
         image: 'portrait',
         imageAlt: 'Dr. Jan Duffy, the Las Vegas REALTOR® responsible for this privacy policy',
         paragraphs: [
-          `${BUSINESS_NAME}, ${office}. Phone ${phone}. Email ${SITE_EMAIL}. You can also write ${'drjan@drjanduffy.com'}.`,
+          `${BUSINESS_NAME}. Phone ${phone}. Email ${SITE_EMAIL}. You can also write ${'drjan@drjanduffy.com'}.`,
           'Last updated December 2026.',
         ],
       },
@@ -966,7 +963,7 @@ const editorialPages: PageDef[] = [
         image: 'consult',
         imageAlt: 'Documents illustrating that a Las Vegas listing needs a separate written agreement',
         paragraphs: [
-          `${BUSINESS_NAME} is a licensed real estate agent, Nevada license S.0197614.LLC, with Berkshire Hathaway HomeServices Nevada Properties.`,
+          `${BUSINESS_NAME} provides real estate services under Nevada law.`,
           'Real estate services require a separate written agreement and follow Nevada law. Nothing on this site is that agreement.',
         ],
       },
@@ -983,7 +980,7 @@ const editorialPages: PageDef[] = [
         image: 'entry',
         imageAlt: 'Office entry for questions about the terms of Dr. Jan Duffy’s website',
         paragraphs: [
-          `${office}. Phone ${phone}. Email ${SITE_EMAIL}.`,
+          `Phone ${phone}. Email ${SITE_EMAIL}.`,
           'Last updated December 2026.',
         ],
       },

@@ -13,7 +13,6 @@ import {
   AGENT_ID,
   BUSINESS_NAME,
   MAPS_DIRECTIONS_URL,
-  OFFICE_ADDRESS,
   OFFICE_HOURS,
   REVIEWS_URL,
   SITE_EMAIL,
@@ -148,8 +147,7 @@ export default function RenderPage({ path }: { path: string }) {
               <p className="text-[11px] uppercase tracking-[0.28em] text-stone-500">The practice</p>
               <h2 className="font-display mt-4 text-5xl font-normal">Dr. Jan Duffy</h2>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-700">
-                REALTOR® with Berkshire Hathaway HomeServices Nevada Properties.
-                Licensed since 2008. 35 years in Las Vegas. Nevada license S.0197614.LLC.
+                Las Vegas REALTOR®. Licensed since 2008. 35 years in Las Vegas.
                 The work on this site is the second listing: January after a December
                 expiration, July after June.
               </p>
@@ -260,11 +258,6 @@ export default function RenderPage({ path }: { path: string }) {
               <h3 className="mt-4 text-lg font-semibold text-stone-300">
                 {BUSINESS_NAME}
               </h3>
-              <p className="mt-4 text-lg leading-relaxed">
-                {OFFICE_ADDRESS.street}
-                <br />
-                {OFFICE_ADDRESS.city}, {OFFICE_ADDRESS.state} {OFFICE_ADDRESS.zip}
-              </p>
               <p className="mt-4">
                 <a className="text-2xl font-semibold text-white" href={`tel:${SITE_PHONE_TEL}`}>
                   {SITE_PHONE_DISPLAY}
@@ -287,9 +280,6 @@ export default function RenderPage({ path }: { path: string }) {
                   View Google reviews
                 </a>
               </div>
-              <p className="mt-6 text-sm text-stone-400">
-                Berkshire Hathaway HomeServices Nevada Properties · License S.0197614.LLC
-              </p>
             </div>
             {showMap ? <GoogleMapEmbed /> : null}
           </div>
