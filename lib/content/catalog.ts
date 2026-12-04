@@ -37,6 +37,8 @@ export type PageDef = {
   tool?: ToolId
   showForm?: boolean
   showPortrait?: boolean
+  /** False for building and community clones. Hubs and editorial pages stay indexable. */
+  indexable?: boolean
 }
 
 const phone = SITE_PHONE_DISPLAY
@@ -167,10 +169,11 @@ const collectionPlaces: Place[] = [
   { path: '/neighborhoods', name: 'Las Vegas communities', subject: 'Las Vegas home', image: 'entry', fact: 'This site is not a neighborhood guide. It is the relist service, including for a specific community.', stall: 'A house expires in a community because of price, photos, and follow-up, not because the community “was slow.”', buyer: 'Name the community, then do the work on this house.' },
 ]
 
-function placePage(place: Place): PageDef {
+function placePage(place: Place, indexable = true): PageDef {
   return {
     path: place.path,
     kind: 'service',
+    indexable,
     title: `Relist a ${place.name} home that expired | Dr. Jan Duffy`,
     description: `${place.fact} January is the primary month to relist a December expiration. July is the second window. Call ${phone}.`,
     h1: `Relist your ${place.name} home after the listing expires`,
@@ -1000,8 +1003,8 @@ const editorialPages: PageDef[] = [
 
 const pages: PageDef[] = [
   ...editorialPages,
-  ...places.map(placePage),
-  ...collectionPlaces.map(placePage),
+  ...places.map((place) => placePage(place, false)),
+  ...collectionPlaces.map((place) => placePage(place)),
 ]
 
 const byPath = new Map(pages.map((page) => [page.path, page]))
@@ -1018,12 +1021,17 @@ export function allPagePaths(): string[] {
   return pages.map((page) => page.path)
 }
 
+export function indexablePagePaths(): string[] {
+  return pages.filter((page) => page.indexable !== false).map((page) => page.path)
+}
+
 export function pageMetadata(path: string): Metadata {
   const page = getPage(path)
   return {
     title: page.title,
     description: page.description,
     alternates: { canonical: siteCanonical(path) },
+    ...(page.indexable === false ? { robots: { index: false, follow: true } } : {}),
     authors: [{ name: BUSINESS_NAME }],
     creator: BUSINESS_NAME,
     openGraph: {
