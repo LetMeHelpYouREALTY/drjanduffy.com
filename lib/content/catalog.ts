@@ -37,11 +37,39 @@ export type PageDef = {
   tool?: ToolId
   showForm?: boolean
   showPortrait?: boolean
-  /** False for building and community clones. Hubs and editorial pages stay indexable. */
+  /** False for building, community, and keyword clones. Hubs and core pages stay indexable. */
   indexable?: boolean
+  directoryTitle?: string
+  directory?: DirectoryItem[]
+}
+
+export type DirectoryItem = {
+  href: string
+  name: string
+  text: string
 }
 
 const phone = SITE_PHONE_DISPLAY
+
+/** Date the current page copy was written. Blog posts keep their own dates. */
+export const CONTENT_UPDATED = '2026-12-04'
+
+const INDEXABLE_EDITORIAL = new Set([
+  '/',
+  '/about',
+  '/contact',
+  '/faq',
+  '/services',
+  '/process',
+  '/why-expire',
+  '/relist-home-las-vegas',
+  '/blog',
+  '/tools/cost-calculator',
+  '/tools/blame-analyzer',
+  '/tools/value-check',
+  '/privacy-policy',
+  '/terms',
+])
 
 const seasonFaqs = (subject: string): Faq[] => [
   {
@@ -154,7 +182,6 @@ const places: Place[] = [
 ]
 
 const collectionPlaces: Place[] = [
-  { path: '/condos', name: 'Las Vegas condos', subject: 'Las Vegas condo', image: 'condo', fact: 'Condo listings fail for condo reasons: dues, rules, outlook, and photos that could be any building.', stall: 'The first agent often used a house checklist on a condo.', buyer: 'A condo relist has to answer dues, parking, and rental rules before the buyer asks.' },
   { path: '/condos/condo-hotels', name: 'Condo-hotels', subject: 'Las Vegas condo-hotel', image: 'tower', fact: 'A condo-hotel is a residence with hotel rules. Buyers get angry when that shows up late.', stall: 'Listings expire when the rental program is a footnote.', buyer: 'Put the rules in the first paragraph. Show the unit as it will convey.' },
   { path: '/condos/henderson', name: 'Henderson condos', subject: 'Henderson condo', image: 'townhome', fact: 'Henderson condo buyers compare payments, dues, and drive time, not slogans.', stall: 'A listing expires when it is priced like last spring and photographed like a rental.', buyer: 'Use current sales and current photos.' },
   { path: '/condos/high-rise', name: 'High-rise condos', subject: 'Las Vegas high-rise condo', image: 'tower', fact: 'High-rise buyers choose a tower, a line, and an outlook. The listing has to name all three.', stall: 'Vague tower listings expire because the buyer cannot tell them apart.', buyer: 'Name the building, the line, and the outlook in the first three sentences.' },
@@ -166,7 +193,6 @@ const collectionPlaces: Place[] = [
   { path: '/condos/strip', name: 'Strip condos', subject: 'Strip condo', image: 'tower', fact: 'Strip condo buyers are comparing towers, rules, and outlooks in a single day.', stall: 'A listing expires when it could be any tower on the corridor.', buyer: 'Name the building and show this unit’s outlook.' },
   { path: '/condos/summerlin', name: 'Summerlin condos', subject: 'Summerlin condo', image: 'living', fact: 'Summerlin condo buyers often cross-shop houses. The listing has to say why the condo wins.', stall: 'It expires when it is written like a resort and priced like a house.', buyer: 'Show the rooms, the dues, and the parking. Price it as a condo.' },
   { path: '/condos/townhomes', name: 'Townhomes', subject: 'Las Vegas townhome', image: 'townhome', fact: 'Townhome buyers want the court, the garage, and the stairs explained.', stall: 'Listings expire when the photos hide the shared court or the small yard.', buyer: 'Show both. The buyer will see them anyway.' },
-  { path: '/neighborhoods', name: 'Las Vegas communities', subject: 'Las Vegas home', image: 'entry', fact: 'This site is not a neighborhood guide. It is the relist service, including for a specific community.', stall: 'A house expires in a community because of price, photos, and follow-up, not because the community “was slow.”', buyer: 'Name the community, then do the work on this house.' },
 ]
 
 function placePage(place: Place, indexable = true): PageDef {
@@ -1001,10 +1027,83 @@ const editorialPages: PageDef[] = [
   },
 ]
 
+function directoryFrom(list: Place[]): DirectoryItem[] {
+  return list.map((place) => ({ href: place.path, name: place.name, text: place.fact }))
+}
+
+const condoHub = editorial({
+  path: '/condos',
+  indexable: true,
+  title: 'Las Vegas Condo Relist | Dr. Jan Duffy',
+  description: `Condo listings expire over dues, rules, outlook, and photos. January is the primary relist month. Call ${phone}.`,
+  h1: 'A condo that expired needs a condo answer.',
+  lede: 'Dues, rental rules, parking, and the actual outlook decide a condo. A house checklist does not.',
+  hero: 'condo',
+  heroAlt: 'Las Vegas high-rise interior prepared for a condo relist by Dr. Jan Duffy',
+  directoryTitle: 'Buildings',
+  directory: directoryFrom(places.filter((place) => place.path.startsWith('/condos/'))),
+  sections: [
+    {
+      h2: 'What the first condo listing usually skipped',
+      h3: 'Rules before adjectives',
+      image: 'tower',
+      imageAlt: 'Las Vegas tower exterior for a condo listing that expired',
+      paragraphs: [
+        'Name the building, the line, and the outlook. Say what the association allows. Show the rooms a second buyer will compare with the tower next door.',
+        'January is the primary month when the listing expired in December. July is the second window, for June.',
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: 'Do you relist one building only?',
+      answer: 'No. The list below is where this work has come up. The review is still about your unit: price, photos, dues, and what buyers were told.',
+    },
+    ...seasonFaqs('Las Vegas condo'),
+  ],
+})
+
+const neighborhoodHub = editorial({
+  path: '/neighborhoods',
+  indexable: true,
+  title: 'Las Vegas Community Relist | Dr. Jan Duffy',
+  description: `A house expires in a community because of price, photos, and follow-up. January is the primary relist month. Call ${phone}.`,
+  h1: 'The community did not expire. The listing did.',
+  lede: 'This is not a neighborhood guide. It is the relist, including when the house sits in a specific community.',
+  hero: 'entry',
+  heroAlt: 'Las Vegas entry prepared for a community relist by Dr. Jan Duffy',
+  directoryTitle: 'Communities',
+  directory: directoryFrom(places.filter((place) => place.path.startsWith('/neighborhoods/'))),
+  sections: [
+    {
+      h2: 'Start with this house',
+      h3: 'Then name where it sits',
+      image: 'fairway',
+      imageAlt: 'Las Vegas home along a fairway, used for an expired-listing review',
+      paragraphs: [
+        'Price, photos, and whether anyone followed up after showings. The community name does not explain an expiration by itself.',
+        'If the lot, the outlook, or the building rules matter, they belong in the first screen. They do not replace the review.',
+      ],
+    },
+  ],
+  faqs: [
+    {
+      question: 'Is this a guide to each community?',
+      answer: 'No. Each note below is what tends to go wrong when a listing there expires. The appointment is about your house.',
+    },
+    ...seasonFaqs('Las Vegas home'),
+  ],
+})
+
 const pages: PageDef[] = [
-  ...editorialPages,
+  ...editorialPages.map((page) => ({
+    ...page,
+    indexable: INDEXABLE_EDITORIAL.has(page.path),
+  })),
   ...places.map((place) => placePage(place, false)),
-  ...collectionPlaces.map((place) => placePage(place)),
+  ...collectionPlaces.map((place) => placePage(place, false)),
+  condoHub,
+  neighborhoodHub,
 ]
 
 const byPath = new Map(pages.map((page) => [page.path, page]))
@@ -1085,4 +1184,13 @@ export const BLOG_POSTS = [
 
 export function getBlogPost(slug: string) {
   return BLOG_POSTS.find((post) => post.slug === slug)
+}
+
+export function sitemapEntries(): { path: string; updated: string }[] {
+  return [
+    ...pages
+      .filter((page) => page.indexable !== false)
+      .map((page) => ({ path: page.path, updated: CONTENT_UPDATED })),
+    ...BLOG_POSTS.map((post) => ({ path: `/blog/${post.slug}`, updated: post.date })),
+  ]
 }

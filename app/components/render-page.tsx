@@ -195,6 +195,26 @@ export default function RenderPage({ path }: { path: string }) {
           </section>
         ) : null}
 
+        {page.directory?.length ? (
+          <section className="border-t border-stone-200 bg-white">
+            <div className="mx-auto max-w-3xl px-6 py-20">
+              <h2 className="font-display text-4xl font-normal md:text-5xl">
+                {page.directoryTitle ?? 'Places'}
+              </h2>
+              <ul className="mt-10">
+                {page.directory.map((item) => (
+                  <li key={item.href} className="border-t border-stone-300 py-6">
+                    <Link href={item.href} className="font-display text-3xl font-normal">
+                      {item.name}
+                    </Link>
+                    <p className="mt-2 text-lg leading-relaxed text-stone-700">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
         {page.sections.map((section, index) => (
           <section
             key={section.h2}

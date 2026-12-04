@@ -7,7 +7,7 @@ import FAQSchema from '@/app/components/faq-schema'
 import BreadcrumbSchema from '@/app/components/breadcrumb-schema'
 import { BLOG_POSTS, getBlogPost } from '@/lib/content/catalog'
 import { IMAGES } from '@/lib/content/media'
-import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL, siteCanonical } from '@/lib/site'
+import { PERSON_ID, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, SITE_URL, siteCanonical } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -31,6 +31,17 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getBlogPost(slug)
   if (!post) notFound()
   const media = IMAGES[post.image]
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: siteCanonical(`/blog/${post.slug}`),
+    image: `${SITE_URL}${media.src}`,
+    author: { '@id': PERSON_ID },
+  }
   const faqs = [
     {
       question: 'When should I relist?',
@@ -53,6 +64,12 @@ export default async function BlogPostPage({ params }: Props) {
         ]}
       />
       <FAQSchema faqs={faqs} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <Header />
       <article className="bg-[#f6f3ee]">
         <header className="mx-auto max-w-3xl px-4 py-16">
