@@ -12,6 +12,7 @@ import {
   AGENT_ID,
   BUSINESS_NAME,
   OFFICE_HOURS,
+  BOOK_CALL_URL,
   REVIEWS_URL,
   SITE_EMAIL,
   SITE_PHONE_DISPLAY,
@@ -289,6 +290,9 @@ export default function RenderPage({ path }: { path: string }) {
               <div className="mt-6 flex flex-wrap gap-4 text-sm">
                 <a className="underline" href={`tel:${SITE_PHONE_TEL}`}>
                   Call
+                </a>
+                <a className="underline" href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">
+                  Book a call
                 </a>
                 <a className="underline" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
                   View Google reviews

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Phone, Mail, Clock } from 'lucide-react'
+import { Phone, Mail, Clock, CalendarDays } from 'lucide-react'
 import {
+  BOOK_CALL_URL,
   BUSINESS_NAME,
   LICENSE_NUMBER,
   OFFICE_HOURS,
@@ -33,6 +34,10 @@ export default function Footer() {
               <a href={`mailto:${SITE_EMAIL}`} className="flex items-center gap-2 hover:text-white">
                 <Mail className="w-4 h-4" />
                 {SITE_EMAIL}
+              </a>
+              <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
+                <CalendarDays className="w-4 h-4" />
+                Book a call
               </a>
               <div className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-1 flex-shrink-0" />

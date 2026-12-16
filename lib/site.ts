@@ -97,3 +97,7 @@ export function siteCanonical(path: string = '/'): string {
 export const GBP_URL = 'https://www.google.com/maps?cid=6078110180632901261'
 
 export const REVIEWS_URL = GBP_URL
+
+/** 15-minute call on Calendly; replaces the old office Directions links. */
+export const BOOK_CALL_URL =
+  'https://calendly.com/drjanduffy/15min?utm_source=drjanduffy&utm_medium=website&utm_campaign=book-a-call'
