@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Header from '@/app/components/header'
 import BreadcrumbSchema from '@/app/components/breadcrumb-schema'
 import FAQSchema from '@/app/components/faq-schema'
-import GoogleMapEmbed from '@/app/components/google-map-embed'
 import LeadForm from '@/app/components/lead-form'
 import CostCalculator from '@/app/components/cost-calculator'
 import BlameAnalyzer from '@/app/components/blame-analyzer'
@@ -12,7 +11,6 @@ import { BLOG_POSTS, getPage, type PageDef } from '@/lib/content/catalog'
 import {
   AGENT_ID,
   BUSINESS_NAME,
-  MAPS_DIRECTIONS_URL,
   OFFICE_HOURS,
   REVIEWS_URL,
   SITE_EMAIL,
@@ -80,7 +78,6 @@ function Picture({
 
 export default function RenderPage({ path }: { path: string }) {
   const page = getPage(path)
-  const showMap = page.kind !== 'legal'
 
   return (
     <>
@@ -293,15 +290,11 @@ export default function RenderPage({ path }: { path: string }) {
                 <a className="underline" href={`tel:${SITE_PHONE_TEL}`}>
                   Call
                 </a>
-                <a className="underline" href={MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
-                  Directions
-                </a>
                 <a className="underline" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
                   View Google reviews
                 </a>
               </div>
             </div>
-            {showMap ? <GoogleMapEmbed /> : null}
           </div>
         </section>
       </article>

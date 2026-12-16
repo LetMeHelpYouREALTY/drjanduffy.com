@@ -44,19 +44,15 @@ export const BROKERAGE_NAME = 'Berkshire Hathaway HomeServices Nevada Properties
 export const BROKERAGE_URL = 'https://www.bhhsnv.com'
 export const LICENSE_NUMBER = 'S.0197614.LLC'
 
-/** Southwest office on the Berkshire Hathaway profile and the Sunset Google Business Profile. */
+/**
+ * City only. Dr. Jan's rule (Dec 16, 2026): no two sites show the same office
+ * address, and the site whose Google Business Profile lists that address keeps it.
+ * 8850 W. Sunset belongs to searchforaffordablehomes.com, so this site shows the
+ * brokerage name and license number without a street address.
+ */
 export const OFFICE_ADDRESS = {
-  street: '8850 W. Sunset, Suite 200',
   city: 'Las Vegas',
   state: 'NV',
-  zip: '89148',
-  full: '8850 W. Sunset, Suite 200, Las Vegas, NV 89148',
-}
-
-/** OpenStreetMap house node for 8850 West Sunset Road, Las Vegas, NV 89148. */
-export const OFFICE_GEO = {
-  latitude: 36.0704151,
-  longitude: -115.2848931,
 }
 
 export const OFFICE_HOURS = {
@@ -100,6 +96,4 @@ export function siteCanonical(path: string = '/'): string {
 /** Sunset profile, the brokerage office of record. */
 export const GBP_URL = 'https://www.google.com/maps?cid=6078110180632901261'
 
-export const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(OFFICE_ADDRESS.full)}`
-export const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(OFFICE_ADDRESS.full)}&output=embed`
 export const REVIEWS_URL = GBP_URL

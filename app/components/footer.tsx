@@ -1,11 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Phone, Mail, MapPin, Clock } from 'lucide-react'
+import { Phone, Mail, Clock } from 'lucide-react'
 import {
   BUSINESS_NAME,
   LICENSE_NUMBER,
-  MAPS_DIRECTIONS_URL,
-  OFFICE_ADDRESS,
   OFFICE_HOURS,
   REVIEWS_URL,
   SITE_EMAIL,
@@ -35,14 +33,6 @@ export default function Footer() {
               <a href={`mailto:${SITE_EMAIL}`} className="flex items-center gap-2 hover:text-white">
                 <Mail className="w-4 h-4" />
                 {SITE_EMAIL}
-              </a>
-              <a href={MAPS_DIRECTIONS_URL} className="flex items-start gap-2 hover:text-white">
-                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
-                <span>
-                  {OFFICE_ADDRESS.street}
-                  <br />
-                  {OFFICE_ADDRESS.city}, {OFFICE_ADDRESS.state} {OFFICE_ADDRESS.zip}
-                </span>
               </a>
               <div className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-1 flex-shrink-0" />

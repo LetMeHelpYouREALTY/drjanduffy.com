@@ -8,7 +8,6 @@ import {
   CAREER_START_YEAR,
   LICENSE_NUMBER,
   OFFICE_ADDRESS,
-  OFFICE_GEO,
   ORGANIZATION_ID,
   PERSON_ID,
   SAME_AS,
@@ -20,10 +19,8 @@ import {
 
 const address = {
   '@type': 'PostalAddress',
-  streetAddress: OFFICE_ADDRESS.street,
   addressLocality: OFFICE_ADDRESS.city,
   addressRegion: OFFICE_ADDRESS.state,
-  postalCode: OFFICE_ADDRESS.zip,
   addressCountry: 'US',
 }
 
@@ -90,11 +87,6 @@ export function entityGraph() {
         ...shared,
         description:
           'Expired-listing practice for Las Vegas sellers. January covers December expirations. July covers June expirations.',
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: OFFICE_GEO.latitude,
-          longitude: OFFICE_GEO.longitude,
-        },
         priceRange: '$$$',
         areaServed: {
           '@type': 'AdministrativeArea',
