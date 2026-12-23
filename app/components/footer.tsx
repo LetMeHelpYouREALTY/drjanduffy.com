@@ -43,8 +43,8 @@ export default function Footer() {
                 <Clock className="w-4 h-4 mt-1 flex-shrink-0" />
                 <span>{OFFICE_HOURS.summary}</span>
               </div>
-              <a href={REVIEWS_URL} className="inline-block underline hover:text-white">
-                View Google reviews
+              <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-block underline hover:text-white">
+                Read reviews
               </a>
             </div>
           </div>

@@ -585,9 +585,9 @@ const editorialPages: PageDef[] = [
   editorial({
     path: '/testimonials',
     title: 'Talk to Dr. Jan Duffy | Las Vegas Relist',
-    description: `Read reviews on the Google Business Profile, then call ${phone} about an expired listing.`,
-    h1: 'Read the reviews where Google keeps them.',
-    lede: 'I do not print invented quotes on this site. The Google Business Profile is the review page. The work here is your relist.',
+    description: `Read reviews on my Realtor.com profile, then call ${phone} about an expired listing.`,
+    h1: 'Read the reviews on my Realtor.com profile.',
+    lede: 'I do not print invented quotes on this site. My Realtor.com profile is the review page. The work here is your relist.',
     hero: 'portrait',
     heroAlt: 'Dr. Jan Duffy, Las Vegas REALTOR®, for sellers reading reviews before a relist',
     showPortrait: true,

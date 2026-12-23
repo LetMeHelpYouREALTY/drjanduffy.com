@@ -1,4 +1,4 @@
-/** Canonical identity for drjanduffy.com, aligned to the primary Google Business Profile. */
+/** Canonical identity for drjanduffy.com. This site has no Google Business Profile of its own. */
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
@@ -20,8 +20,7 @@ export const BRAND_SITE_PATHS = new Set([
 ])
 
 /**
- * Client line. The Sunset Google Business Profile has no separate tracking number,
- * so this is also the phone on the canonical NAP.
+ * Client line for this site.
  */
 export const SITE_PHONE_TEL = '7022221964'
 export const SITE_PHONE_DISPLAY = '(702) 222-1964'
@@ -74,7 +73,6 @@ export const ZILLOW_PROFILE_URL = 'https://www.zillow.com/profile/DrJanDuffy'
 
 /**
  * Public profiles of the same person.
- * Google entries are Maps CID links for verified profiles only.
  */
 export const SAME_AS = [
   BHHS_AGENT_URL,
@@ -93,10 +91,8 @@ export function siteCanonical(path: string = '/'): string {
   return `${SITE_URL}${normalized}`
 }
 
-/** Sunset profile, the brokerage office of record. */
-export const GBP_URL = 'https://www.google.com/maps?cid=6078110180632901261'
-
-export const REVIEWS_URL = GBP_URL
+/** Her own Realtor.com profile, where her client reviews are. */
+export const REVIEWS_URL = REALTOR_PROFILE_URL
 
 /** 15-minute call on Calendly; replaces the old office Directions links. */
 export const BOOK_CALL_URL =

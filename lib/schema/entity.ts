@@ -1,4 +1,3 @@
-import { verifiedProfileUrls } from '@/lib/identity/profiles'
 import {
   AGENT_ID,
   BHHS_AGENT_URL,
@@ -31,7 +30,8 @@ const brokerage = {
   url: BROKERAGE_URL,
 }
 
-const profileLinks = [...new Set([BHHS_AGENT_URL, ...SAME_AS, ...verifiedProfileUrls()])]
+// Google profile links are left out: each profile belongs to another of her sites.
+const profileLinks = [...new Set([BHHS_AGENT_URL, ...SAME_AS])]
 
 const shared = {
   name: BUSINESS_NAME,

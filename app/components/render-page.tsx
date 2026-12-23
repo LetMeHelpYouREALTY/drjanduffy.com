@@ -295,7 +295,7 @@ export default function RenderPage({ path }: { path: string }) {
                   Book a call
                 </a>
                 <a className="underline" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-                  View Google reviews
+                  Read reviews
                 </a>
               </div>
             </div>
