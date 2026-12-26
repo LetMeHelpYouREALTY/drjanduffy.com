@@ -15,26 +15,7 @@ interface GoogleReviewsProps {
 }
 
 export default function GoogleReviews({ reviews, showSchema = false }: GoogleReviewsProps) {
-  const defaultReviews: Review[] = reviews || [
-    {
-      author: 'Summerlin West Seller',
-      rating: 5,
-      text: 'Dr. Jan sold my home in 16 days at 99% of asking. My previous agent had it for 90 days. The difference was night and day.',
-      date: '2026-01-15',
-    },
-    {
-      author: 'The Ridges Seller',
-      rating: 5,
-      text: "Dr. Jan's marketing was incredible — professional photos, follow-up, and negotiation. Sold in 19 days.",
-      date: '2026-01-10',
-    },
-    {
-      author: 'Red Rock Country Club Seller',
-      rating: 5,
-      text: 'Weekly updates and transparency were refreshing after my previous agent disappeared.',
-      date: '2026-01-05',
-    },
-  ]
+  const defaultReviews: Review[] = reviews || []
 
   return (
     <>

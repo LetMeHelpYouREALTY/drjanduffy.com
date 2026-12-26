@@ -5,6 +5,7 @@ import {
   FeaturedListingPageBody,
   featuredListingJsonLd,
 } from "@/components/sections/FeaturedListing";
+import Header from "@/app/components/header";
 
 const l = FEATURED_LISTING;
 const title = `${l.address}, ${l.city} ${l.zip} | ${l.price} | Pool, No HOA, Owned Solar`;
@@ -41,6 +42,7 @@ export default function FeaturedListingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <Header />
       <FeaturedListingPageBody phone="(702) 903-1276" phoneHref="tel:+17029031276" siteHost="drjanduffy.com" />
     </>
   );

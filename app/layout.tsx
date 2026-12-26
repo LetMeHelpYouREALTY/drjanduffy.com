@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Cormorant_Garamond, Geist, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
 import { ThemeProvider } from 'next-themes'
-import { SITE_URL } from '@/lib/site'
+import { SITE_PHONE_DISPLAY, SITE_URL } from '@/lib/site'
+import { entityGraph } from '@/lib/schema/entity'
 import Footer from './components/footer'
 import './globals.css'
 
@@ -16,14 +17,20 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+const display = Cormorant_Garamond({
+  variable: '--font-cormorant',
+  subsets: ['latin'],
+  weight: '600',
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Meet Dr. Jan Duffy | Las Vegas Real Estate Agent',
+    default: 'January Expired Listing Relist | Dr. Jan Duffy, Las Vegas',
     template: '%s',
   },
   description:
-    'Meet Dr. Jan Duffy, Nevada-licensed Las Vegas REALTOR®, licensed since 2008 · 35 years in Las Vegas. Personal brand, biography, and contact. Call (702) 500-1064.',
+    `Dr. Jan Duffy relists Las Vegas homes after the listing expires. January is the primary month. July is second. Call ${SITE_PHONE_DISPLAY}.`,
   keywords: [
     'Dr. Jan Duffy Las Vegas real estate agent',
     'Dr. Jan Duffy real estate biography',
@@ -42,7 +49,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Meet Dr. Jan Duffy | Las Vegas Real Estate Agent',
     description:
-      'Las Vegas real estate agent biography and contact for Dr. Jan Duffy. (702) 500-1064.',
+      `Expired-listing relist for Las Vegas sellers. ${SITE_PHONE_DISPLAY}.`,
     images: ['/og-image.png'],
   },
   verification: {
@@ -61,50 +68,6 @@ export const metadata: Metadata = {
   },
 }
 
-// SEO/AEO/GEO 3-Surface Schema Strategy (per CLAUDE.md v3.1.6, May 2026)
-// - Phone number in schema = site-specific CallAction (702-500-1064) — matches GBP NAP
-// - sameAs uses env-var slots for verifiable web-wide entity footprint (GEO trust signal)
-// - hasCredential is an array: NV license + PhD (March 2026 author-expertise signal)
-// - worksFor: full BHHS Nevada Properties entity name
-
-const SCHEMA_PHONE = '(702) 500-1064' // Site-specific CallAction — NEVER replace with 702-222-1964
-const SITE_AGENT_ID = `${SITE_URL}#agent`
-const SITE_BUSINESS_ID = `${SITE_URL}#business`
-const SITE_PERSON_ID = `${SITE_URL}#person`
-const SITE_ORG_ID = `${SITE_URL}#organization`
-const SITE_WEBSITE_ID = `${SITE_URL}#website`
-
-const sameAsLinks = [
-  process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_URL || 'https://share.google/ocO9fjtV1xkSkqZIe',
-  process.env.NEXT_PUBLIC_BHHS_PROFILE_URL,
-  process.env.NEXT_PUBLIC_LINKEDIN_URL,
-  process.env.NEXT_PUBLIC_REALTOR_COM_URL,
-  process.env.NEXT_PUBLIC_ZILLOW_PROFILE_URL,
-].filter(Boolean) as string[]
-
-const credentials = [
-  {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'Professional License',
-    recognizedBy: {
-      '@type': 'Organization',
-      name: 'Nevada Real Estate Division',
-    },
-    credentialNumber: 'S.0197614.LLC',
-  },
-  {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'degree',
-    educationalLevel: 'Doctorate',
-    name: 'PhD',
-  },
-]
-
-const bhhsNevadaProperties = {
-  '@type': 'Organization',
-  name: 'Berkshire Hathaway HomeServices Nevada Properties',
-  url: 'https://www.bhhsnv.com',
-}
 
 export default function RootLayout({
   children,
@@ -114,7 +77,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`}
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-BXTZ077LFQ"
@@ -168,183 +131,10 @@ export default function RootLayout({
             `}
           </Script>
         )}
-        {/* Schema Markup - Multiple Schemas (SEO/AEO/GEO 3-Surface Strategy, May 2026) */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-            {
-              '@context': 'https://schema.org',
-              '@type': 'RealEstateAgent',
-              '@id': SITE_AGENT_ID,
-              name: 'Dr. Jan Duffy',
-              description:
-                'Las Vegas REALTOR® and personal-brand site for Dr. Jan Duffy. Nevada license S.0197614.LLC. Biography, credentials, and contact.',
-              telephone: SCHEMA_PHONE,
-              email: 'info@drjanduffy.com',
-              url: SITE_URL,
-              image: `${SITE_URL}/og-image.png`,
-              specialty: [
-                'Las Vegas Real Estate',
-                'Buyer Representation',
-                'Seller Representation',
-                'Summerlin Real Estate',
-              ],
-              areaServed: [
-                {
-                  '@type': 'City',
-                  name: 'Las Vegas',
-                  containedIn: {
-                    '@type': 'State',
-                    name: 'Nevada',
-                  },
-                },
-                {
-                  '@type': 'City',
-                  name: 'Summerlin West',
-                },
-                {
-                  '@type': 'City',
-                  name: 'Henderson',
-                },
-              ],
-              priceRange: '$400K-$10M+',
-              award: ['Good Neighbor Award'],
-              knowsAbout: [
-                'Real Estate',
-                'Las Vegas Real Estate Market',
-                'Luxury Properties',
-                'Property Marketing',
-                'Real Estate Negotiation',
-              ],
-              memberOf: [
-                {
-                  '@type': 'Organization',
-                  name: 'Nevada Real Estate Division',
-                },
-                bhhsNevadaProperties,
-              ],
-              hasCredential: credentials,
-              sameAs: sameAsLinks,
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              '@id': SITE_BUSINESS_ID,
-              name: 'Dr. Jan Duffy',
-              description:
-                'Las Vegas real estate agent office for Dr. Jan Duffy. Personal brand, biography, and client contact.',
-              telephone: SCHEMA_PHONE,
-              email: 'info@drjanduffy.com',
-              url: SITE_URL,
-              image: [
-                `${SITE_URL}/og-image.png`,
-                `${SITE_URL}/images/team/las-vegas-real-estate-agent-dr-janet-duffy-headshot.jpg`,
-              ],
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '1180 N Town Center Dr',
-                addressLocality: 'Las Vegas',
-                addressRegion: 'NV',
-                postalCode: '89144',
-                addressCountry: 'US',
-              },
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: '36.1579',
-                longitude: '-115.3030',
-              },
-              priceRange: '$400K-$10M+',
-              areaServed: [
-                {
-                  '@type': 'City',
-                  name: 'Las Vegas',
-                },
-                {
-                  '@type': 'City',
-                  name: 'Summerlin',
-                },
-                {
-                  '@type': 'City',
-                  name: 'Henderson',
-                },
-                {
-                  '@type': 'City',
-                  name: 'The Ridges',
-                },
-                {
-                  '@type': 'City',
-                  name: 'Red Rock Country Club',
-                },
-              ],
-              openingHoursSpecification: [
-                {
-                  '@type': 'OpeningHoursSpecification',
-                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                  opens: '08:00',
-                  closes: '20:00',
-                },
-              ],
-              openingHours: 'Mo-Su 08:00-20:00',
-              paymentAccepted: 'Cash, Check, Credit Card',
-              currenciesAccepted: 'USD',
-              sameAs: sameAsLinks,
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              '@id': SITE_PERSON_ID,
-              name: 'Dr. Jan Duffy',
-              jobTitle: 'REALTOR®',
-              description:
-                'Las Vegas real estate agent biography and professional identity. Nevada license S.0197614.LLC with Berkshire Hathaway HomeServices Nevada Properties.',
-              worksFor: bhhsNevadaProperties,
-              hasCredential: credentials,
-              telephone: SCHEMA_PHONE,
-              email: 'info@drjanduffy.com',
-              url: SITE_URL,
-              image: `${SITE_URL}/images/team/las-vegas-real-estate-agent-dr-janet-duffy-headshot.jpg`,
-              award: ['Good Neighbor Award'],
-              knowsAbout: [
-                'Real Estate',
-                'Luxury Properties',
-                'Property Marketing',
-                'Real Estate Negotiation',
-                'Summerlin Real Estate',
-                'Las Vegas Real Estate Market',
-              ],
-              sameAs: sameAsLinks,
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              '@id': SITE_ORG_ID,
-              name: 'Dr. Jan Duffy',
-              url: SITE_URL,
-              logo: `${SITE_URL}/og-image.png`,
-              contactPoint: {
-                '@type': 'ContactPoint',
-                telephone: SCHEMA_PHONE,
-                contactType: 'Customer Service',
-                areaServed: 'US',
-                availableLanguage: 'English',
-              },
-              parentOrganization: bhhsNevadaProperties,
-              sameAs: sameAsLinks,
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              '@id': SITE_WEBSITE_ID,
-              name: 'Dr. Jan Duffy',
-              url: SITE_URL,
-              description:
-                'Personal brand website for Dr. Jan Duffy, Las Vegas REALTOR®. Biography, Nevada license, and contact.',
-              publisher: {
-                '@id': SITE_ORG_ID,
-              },
-            },
-          ]).replace(/</g, '\\u003c'),
+            __html: JSON.stringify(entityGraph()).replace(/</g, '\\u003c'),
           }}
         />
         <ThemeProvider
